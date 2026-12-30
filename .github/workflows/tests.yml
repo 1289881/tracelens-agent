@@ -1,0 +1,28 @@
+name: Tests and agent evals
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test analytics and simulated model calls
+        run: python -m unittest discover -v
+      - name: Run offline regression cases
+        run: python -m evals.run
+      - name: Verify browser bundle and demo results
+        run: python -m evals.build --check
+      - name: Validate browser scripts
+        run: |
+          node --check docs/app.js
+          node --check docs/worker.js
