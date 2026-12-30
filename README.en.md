@@ -1,6 +1,8 @@
 # TraceLens · Evidence-backed analytics agent
 
-[Try the demo](https://1289881.github.io/tracelens-agent/) · [Regression results](https://1289881.github.io/tracelens-agent/#eval) · [中文](README.md)
+[Download demo + source](https://github.com/1289881/tracelens-agent/archive/refs/heads/main.zip) · [Online demo](https://1289881.github.io/tracelens-agent/) · [Regression results](https://1289881.github.io/tracelens-agent/#eval) · [中文](README.md)
+
+Unzip the download and open `docs/index.html` to replay four cases and inspect the evaluation results offline. For new questions, use the online demo or the Python server.
 
 TraceLens investigates a change in commerce metrics with a bounded tool-calling loop. Each finding links to the SQL query, bound parameters and aggregated observation that produced it. The UI and reports are in Chinese.
 

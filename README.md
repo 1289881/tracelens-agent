@@ -1,8 +1,10 @@
 # TraceLens · 可核验的数据分析智能体
 
-**[在线体验](https://1289881.github.io/tracelens-agent/) · [评测报告](https://1289881.github.io/tracelens-agent/#eval) · [工具调用实现](tracelens/agent.py) · [English](README.en.md)**
+**[下载离线演示与源码](https://github.com/1289881/tracelens-agent/archive/refs/heads/main.zip) · [在线体验](https://1289881.github.io/tracelens-agent/) · [评测报告](https://1289881.github.io/tracelens-agent/#eval) · [English](README.en.md)**
 
 问一句「近 7 天净销售额为什么下降？」，TraceLens 会查两期数据、定位变动最大的渠道，再根据查询结果选择下钻对象。点击结论旁的 `E1`、`E2`，可以查看 SQL、绑定参数和工具返回值。
+
+**无需安装即可试用。** 下载并解压 ZIP，双击 `docs/index.html` 即可切换四个分析案例、检查工具调用、查看评测结果。如需自定义提问，可用在线版或下方的本地服务。
 
 ![TraceLens 分析工作台，左侧为净销售额趋势，右侧为五次工具调用](assets/workspace.png)
 

@@ -26,6 +26,7 @@ for (const i of $$('[data-icon]')) i.innerHTML=icon(i.dataset.icon);
 const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json = obj => escape(JSON.stringify(obj,null,2));
 const local = window.LOCAL;
+const offline = location.protocol==='file:';
 const db = local || DEMO;
 const format = (v,metric,sign=false) => (sign && v ? (v>0?'+':'−'):'') + (metric==='orders'
   ? Math.abs(v).toLocaleString('en-US') : '¥'+(Math.abs(v)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
@@ -38,7 +39,17 @@ let current, data, worker, live=false;
 $('#dataset').innerHTML=icon('db')+'<b>'+(db.custom?'本地订单':'模拟订单')+'</b>'+db.count.toLocaleString('en-US')+' 行 <span class="sep"></span>'+db.start+' 至 '+db.end;
 $('#prompts').innerHTML=labels.map((q,i)=>'<button title="'+escape(choices[i])+'">'+q+'</button>').join('');
 $$('#prompts button').forEach((b,i)=>b.onclick=()=>{$('#question').value=choices[i];analyze(false)});
-$('#query').onsubmit=e=>{e.preventDefault();analyze(true)};
+if(offline){
+  $('#question').readOnly=true;
+  $('#submit').innerHTML='在线提问 '+icon('external');
+  $('#submit').classList.add('online');
+  $('h1').textContent+=' · 离线回放';
+}
+$('#query').onsubmit=e=>{
+  e.preventDefault();
+  if(offline)window.open('https://1289881.github.io/tracelens-agent/','_blank','noopener');
+  else analyze(true);
+};
 $('#close').onclick=()=>$('#dialog').close();
 $('#dialog').onclick=e=>{if(e.target===$('#dialog'))$('#dialog').close()};
 function dialog(html){
@@ -49,7 +60,7 @@ function dialog(html){
 $('#help').onclick=()=>dialog('<h2>提问指南</h2><p>每次分析一个全店指标，支持净销售额、支付金额、订单量、退款金额。可按渠道或品类拆分，询问原因时继续下钻。</p>'+
   '<h3>时间范围</h3><p>支持最近 7、14 或 28 天，与紧邻的前一等长周期比较。默认从数据末日往前数 7 天。暂不支持自定义筛选、预测和明细查询。</p>'+
   '<h3>可以这样问</h3><p>近 14 天按渠道拆解退款金额<br>近 7 天订单量的每日趋势如何？</p>'+
-  '<h3>运行模式</h3><p>'+(local?(local.model?'已启用模型规划，问题和工具聚合结果会发送至已配置的服务。':'当前使用离线规则规划。'):
+  '<h3>运行模式</h3><p>'+(offline?'离线回放内置四个案例和评测报告。自定义提问请使用网页或本地 Python 服务。':local?(local.model?'已启用模型规划，问题和工具聚合结果会发送至已配置的服务。':'当前使用离线规则规划。'):
   '示例按钮回放已保存的执行记录。点击“开始分析”会在浏览器中运行 Python 和 SQLite，首次运行需联网加载 Pyodide。网页使用规则规划，模型调用请在本地启用。')+'</p>');
 function navigate(){
   const test=location.hash==='#eval';

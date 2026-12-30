@@ -37,6 +37,7 @@ input{min-width:0;border:none;padding:0;flex:1;font-size:17px;font-weight:500;ba
 input:focus-visible{outline:none}
 .primary{background:var(--blue);color:white;padding:10px 19px;font-size:14px;border-radius:8px;font-weight:600;gap:12px}
 .primary:hover{background:#1c43c7;color:white}
+.primary.online:after{content:none}
 .examples{gap:14px;margin-top:12px;font-size:13px;color:#546787}
 #prompts{gap:9px;flex-wrap:wrap}
 #prompts button,.tabs button{border-radius:6px}
