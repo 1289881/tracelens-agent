@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TraceLens · 数据分析智能体</title>
+  <meta name="description" content="从自然语言问题到可核验的 SQL 证据。在线体验电商数据分析智能体，查看工具调用轨迹与回归评测。">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>/*local-config*/</script>
+  <script src="cases.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#analysis"><img src="mark.svg" width="34" height="34" alt="">TraceLens</a>
+  <nav><a href="#analysis" id="home"><i data-icon="panels"></i>分析工作台</a><a id="test" href="#eval"><i data-icon="checklist"></i>评测报告</a></nav>
+  <a class="github" href="https://github.com/1289881/tracelens-agent" target="_blank" rel="noopener"><i data-icon="code"></i>GitHub<i data-icon="external"></i></a>
+</div></header>
+<main class="wrap">
+<section id="workspace">
+  <div class="heading">
+    <h1>数据分析智能体</h1>
+    <div id="dataset"></div>
+  </div>
+  <div class="ask">
+    <form id="query">
+      <i data-icon="spark"></i>
+      <input id="question" aria-label="输入经营分析问题" maxlength="300" autocomplete="off" required placeholder="试试问：近 14 天退款金额为什么上涨？">
+      <button class="primary" id="submit"><span>开始分析</span><i data-icon="arrow"></i></button>
+    </form>
+    <div class="examples"><span>示例问题</span><div id="prompts"></div><button id="help"><i data-icon="help"></i>提问指南</button></div>
+  </div>
+  <div role="status" id="message" hidden></div>
+  <div id="report"></div>
+</section>
+<section id="evaluation" hidden></section>
+<footer><span>TraceLens · Python + SQLite</span><span id="mode"></span></footer>
+</main>
+<dialog id="dialog"><div class="dialog-body"><button aria-label="关闭" id="close"><i data-icon="close"></i></button><div id="details"></div></div></dialog>
+<noscript>请启用 JavaScript 查看交互式分析与运行证据。</noscript>
+</body></html>
