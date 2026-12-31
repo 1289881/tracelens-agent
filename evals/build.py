@@ -5,8 +5,10 @@ from pathlib import Path
 import sys
 
 from tracelens.agent import run
+from tracelens.desk import Desk
 from tracelens.store import connect
 from .run import CASES, evaluate
+from .dialogues import evaluate_dialogues
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,10 +36,28 @@ def build():
         if not all(row["passed"] for row in results):
             raise SystemExit("Failing cases. Run python -m evals.run")
         count, start, end = db.execute("SELECT COUNT(*), MIN(date), MAX(date) FROM orders").fetchone()
-        demo = dict(count=count, start=start, end=end, reports=reports, results=results)
+        replays = []
+        for questions in [
+            ["近 7 天净销售额趋势", "哪个渠道影响最大？", "这个渠道里哪个品类影响最大？"],
+            ["查询订单 TL1002", "退款进度呢？", "退款多久到账？", "转人工处理"],
+            ["查询订单 TL1001", "物流到哪了？", "物流不更新怎么办？"],
+        ]:
+            desk = Desk(db)
+            turns = []
+            for question in questions:
+                turn = desk.ask(question)
+                del turn["elapsed"]
+                turns.append(turn)
+            desk.queue.close()
+            replays.append(turns)
+        dialogues = list(evaluate_dialogues(db))
+        if not all(row["passed"] for row in dialogues):
+            raise SystemExit("Failing dialogues. Run python -m evals.dialogues")
+        demo = dict(count=count, start=start, end=end, reports=reports, results=results,
+                    replays=replays, dialogues=dialogues)
         save("cases.js", "window.DEMO=" + compact(demo) + "\n")
     sources = {p.name: p.read_text("utf8") for p in sorted((ROOT / "tracelens").glob("*.py"))
-               if p.name != "__main__.py"}
+               if p.name not in {"__main__.py", "workflow.py", "sessions.py"}}
     save("engine.json", compact(sources) + "\n")
 
 

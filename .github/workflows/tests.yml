@@ -19,10 +19,17 @@ jobs:
       - name: Test analytics and simulated model calls
         run: python -m unittest discover -v
       - name: Run offline regression cases
-        run: python -m evals.run
+        run: |
+          python -m evals.run
+          python -m evals.dialogues
       - name: Verify browser bundle and demo results
         run: python -m evals.build --check
       - name: Validate browser scripts
         run: |
           node --check docs/app.js
           node --check docs/worker.js
+          node --check docs/desk.js
+      - name: Test optional LangGraph workflow
+        run: |
+          python -m pip install -r requirements-graph.txt
+          TEST_GRAPH=1 python -m unittest tests.test_desk -v

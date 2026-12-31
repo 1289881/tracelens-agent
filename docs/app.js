@@ -2,6 +2,10 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const paths = {
+  chat:'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2M7 9h10M7 13h6',
+  ticket:'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2',
+  plus:'M4 12h16M12 4v16',
+  headphones:'M3 15v-3a9 9 0 1 1 18 0v4M3 12h4v7H5q-2 0-2-2zM21 12h-4v7h2q2 0 2-2zM19 19l-3 3h-4',
   panels:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   checklist:'M8 5H4v16h16V5h-4M8 3h8v4H8zM8 14l3 3 5-6',
   code:'M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16',
@@ -64,9 +68,13 @@ $('#help').onclick=()=>dialog('<h2>提问指南</h2><p>每次分析一个全店�
   '示例按钮回放已保存的执行记录。点击“开始分析”会在浏览器中运行 Python 和 SQLite，首次运行需联网加载 Pyodide。网页使用规则规划，模型调用请在本地启用。')+'</p>');
 function navigate(){
   const test=location.hash==='#eval';
-  $('#workspace').hidden=test;
+  const talk=location.hash==='#assistant';
+  $('#assistant').hidden=!talk;
+  $('#workspace').hidden=test||talk;
   $('#evaluation').hidden=!test;
-  $('#home').classList.toggle('on',!test);
+  $('#talk').classList.toggle('on',talk);
+  $('#home').classList.toggle('on',!test&&!talk);
+  $('footer').hidden=talk;
   $('#test').classList.toggle('on',test);
   if(!test && data) plot();
 }
@@ -181,7 +189,7 @@ function render(report){
     '<aside class="side"><article class="card trace"><div class="trace-head"><span>'+icon('trace')+'工具调用轨迹</span><span class="pill">已核验</span></div>'+
     '<p class="summary">'+report.trace.filter(s=>s.id).length+' 次成功调用 · 点击查看 SQL 与结果</p>'+
     '<div class="steps">'+report.trace.map(traceItem).join('')+'</div><div class="trace-foot"><span>'+(report.mode==='model'?'模型规划':'规则规划')+' · 只读查询</span><button id="verify">查看校验项 '+icon('next')+'</button></div></article>'+
-    '<article class="card guide"><h3>'+icon('info')+'分析口径</h3><p>'+defs[m]+'按订单日期汇总，比较相邻两个 '+c.days+' 天周期。</p><p>分组贡献反映变动分布。判断原因还需要投放、流量或库存等数据。</p></article></aside></div>';
+    '<article class="card guide"><h3>'+icon('info')+'分析口径</h3><p>'+defs[m]+'按订单日期汇总，比较相邻两个 '+c.days+' 天周期。</p><p>分组贡献反映变动分布。判断原因还需要投放、流量或库存等数据。</p><a class="chat-link" href="#assistant">进入多轮对话 '+icon('arrow')+'</a></article></aside></div>';
   $('#export').onclick=download;
   $('#verify').onclick=()=>dialog('<h2>核验结果</h2>'+Object.keys(data.finish).map(k=>'<p><span class="pill">通过</span>　'+escape(k)+'</p>').join(''));
   $$('[data-step]').forEach(b=>b.onclick=()=>openStep(b.dataset.step));

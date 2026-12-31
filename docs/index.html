@@ -7,14 +7,16 @@
   <meta name="description" content="从自然语言问题到可核验的 SQL 证据。在线体验电商数据分析智能体，查看工具调用轨迹与回归评测。">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="desk.css">
   <script>/*local-config*/</script>
   <script src="cases.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="desk.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="#analysis"><img src="mark.svg" width="34" height="34" alt="">TraceLens</a>
-  <nav><a href="#analysis" id="home"><i data-icon="panels"></i>分析工作台</a><a id="test" href="#eval"><i data-icon="checklist"></i>评测报告</a></nav>
+  <nav><a href="#analysis" id="home"><i data-icon="panels"></i>分析工作台</a><a id="talk" href="#assistant"><i data-icon="chat"></i>智能对话</a><a id="test" href="#eval"><i data-icon="checklist"></i>评测报告</a></nav>
   <a class="github" href="https://github.com/1289881/tracelens-agent" target="_blank" rel="noopener"><i data-icon="code"></i>GitHub<i data-icon="external"></i></a>
 </div></header>
 <main class="wrap">
@@ -33,6 +35,33 @@
   </div>
   <div role="status" id="message" hidden></div>
   <div id="report"></div>
+</section>
+<section id="assistant" hidden>
+  <div class="heading"><h1>经营与订单助手</h1>
+    <div class="actions">
+      <button id="sources"><i data-icon="info"></i>知识库</button>
+      <button id="tickets"><i data-icon="ticket"></i>工单中心</button>
+      <button id="fresh"><i data-icon="plus"></i>新对话</button>
+    </div>
+  </div>
+  <div class="grid conversation">
+    <article class="card chatbox">
+      <div class="chat-top row"><span><i data-icon="spark"></i>TraceLens 助手</span><span class="pill" id="backend"></span></div>
+      <div id="turns" aria-live="polite"></div>
+      <div id="suggestions"></div>
+      <p id="chat-status" role="status" hidden></p>
+      <form id="composer">
+        <input id="ask-desk" maxlength="300" required autocomplete="off" aria-label="输入对话问题" placeholder="询问经营数据、订单进度或业务规则…">
+        <button class="primary" aria-label="发送问题"><span>发送</span><i data-icon="arrow"></i></button>
+      </form>
+      <div class="row bottom-line"><small id="hint"></small><button id="escalate"><i data-icon="headphones"></i>转人工</button></div>
+    </article>
+    <aside class="side">
+      <article class="card context"><h3><i data-icon="trace"></i>会话记忆</h3><div id="slots"></div></article>
+      <article class="card context"><h3><i data-icon="code"></i>本轮执行记录</h3><div id="calls"></div></article>
+      <article class="card guide"><h3><i data-icon="finish"></i>数据与权限</h3><p id="scope"></p></article>
+    </aside>
+  </div>
 </section>
 <section id="evaluation" hidden></section>
 <footer><span>TraceLens · Python + SQLite</span><span id="mode"></span></footer>

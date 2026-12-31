@@ -129,7 +129,14 @@ def chat(payload):
                           json.dumps(dict(payload, model=model)).encode(), headers)
     try:
         with request.build_opener(NoRedirect()).open(req, timeout=25) as res:
-            return json.loads(res.read(1_000_000))["choices"][0]["message"]
+            data = json.loads(res.read(1_000_000))
+            message = data["choices"][0]["message"]
+            if not isinstance(message, dict):
+                raise ValueError
+            usage = data.get("usage")
+            if isinstance(usage, dict) and type(usage.get("total_tokens")) is int:
+                message["_total_tokens"] = usage["total_tokens"]
+            return message
     except error.HTTPError as exc:
         raise ProviderError(f"模型服务返回 HTTP {exc.code}，请检查模型与工具调用支持。") from None
     except (OSError, ValueError, KeyError, TypeError, IndexError):
@@ -148,6 +155,7 @@ class ModelPlanner:
 
     def __init__(self, question, transport=chat):
         self.transport = transport
+        self.usage = []
         self.messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
         self.pending = None
 
@@ -155,6 +163,7 @@ class ModelPlanner:
         self.pending = None
         message = self.transport({"messages": list(self.messages), "tools": [schema(n) for n in allowed],
                                   "tool_choice": "required", "parallel_tool_calls": False})
+        self.usage.append(message.get("_total_tokens") if isinstance(message, dict) else None)
         try:
             calls = message["tool_calls"]
             if len(calls) != 1:

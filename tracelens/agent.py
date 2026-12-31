@@ -76,6 +76,9 @@ def run(db, question, planner=None):
     trace = []
 
     def output(status, **fields):
+        usage = getattr(policy, "usage", [])
+        if usage and None not in usage:
+            fields["total_tokens"] = sum(usage)
         return dict(status=status, question=question, mode=policy.mode, trace=trace, **fields)
 
     for _ in range(MAX_TURNS):
